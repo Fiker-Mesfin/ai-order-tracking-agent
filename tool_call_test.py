@@ -153,9 +153,7 @@ except Exception as error:
     exit()
 
 
-# Inspect Gemini's requested function call
-print("Gemini's requested function call:")
-print(response.function_calls)
+
 
 # Keep handling function calls until Gemini gives a text answer
 while response.function_calls:
