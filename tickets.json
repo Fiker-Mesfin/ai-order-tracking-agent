@@ -1,0 +1,14 @@
+[
+  {"ticket_id":"T001","subject":"Where is my order?","body":"Hi, I placed order A123 and the tracking page has not changed. Can you tell me where it is?","customer_email":"john@example.com","order_id":"A123"},
+  {"ticket_id":"T002","subject":"Please refund my cancelled order","body":"My order A126 was cancelled, but I have not received my money back. Please check whether I can get a refund.","customer_email":"emma@example.com","order_id":"A126"},
+  {"ticket_id":"T003","subject":"I was charged twice","body":"I see two charges on my card for the same purchase. Please investigate the duplicate payment.","customer_email":"billing@example.com","order_id":""},
+  {"ticket_id":"T004","subject":"The app keeps crashing","body":"Whenever I open the app and tap My Account, it crashes. This bug started yesterday.","customer_email":"user4@example.com","order_id":""},
+  {"ticket_id":"T005","subject":"Order still processing","body":"Can you check order A124? It has been processing for longer than I expected.","customer_email":"sarah@example.com","order_id":"A124"},
+  {"ticket_id":"T006","subject":"Refund request for order A125","body":"My order A125 was delivered, but I want my money back. Am I eligible for a refund?","customer_email":"michael@example.com","order_id":"A125"},
+  {"ticket_id":"T007","subject":"Website login error","body":"I cannot log in to the website. It shows an error after I enter my password.","customer_email":"user7@example.com","order_id":""},
+  {"ticket_id":"T008","subject":"Package has not arrived","body":"My shipment is late and the delivery date has passed. Please help me find it.","customer_email":"user8@example.com","order_id":""},
+  {"ticket_id":"T009","subject":"Question about product colors","body":"Do you have this product in blue or green? I could not find the color options.","customer_email":"user9@example.com","order_id":""},
+  {"ticket_id":"T010","subject":"Order A127 status and cancellation","body":"Please check my order A127. It is pending and I may need to cancel it. What are my options?","customer_email":"david@example.com","order_id":"A127"},
+  {"ticket_id":"T011","subject":"Incorrect invoice amount","body":"The invoice shows a higher price than the amount displayed at checkout. Please review this billing issue.","customer_email":"user11@example.com","order_id":""},
+  {"ticket_id":"T012","subject":"Refund and delivery complaint","body":"I need a refund for order A123 because the delivery is late. Please check the order status and tell me whether a refund is possible.","customer_email":"user12@example.com","order_id":"A123"}
+]

@@ -1,16 +1,30 @@
-# AI Order Tracking Agent
+# AI Order Tracking & Customer Support Triage Agent
 
-A Python-based AI order tracking agent built with Google's Gemini API and function calling.
-
-This project demonstrates how an LLM can interact with Python functions to retrieve information, execute tasks, and generate responses grounded in actual data.
+A Python-based AI agent project using Google's Gemini API (`google-genai`) and manual function calling. Developed in two stages: an interactive order-tracking agent (Week 1) and a multi-tool customer support triage agent (Week 2).
 
 ## Features
 
-- **Order lookup:** Retrieve order details using an order ID.
-- **Customer lookup:** Find a customer's information using their email address.
-- **Chained tool calling:** Use the result of one function call to determine and execute another function.
-- **Error handling:** Handle unknown orders, unknown customers, and API errors.
-- **Conversation history:** Maintain function requests and execution results across multiple tool-calling rounds.
+### Week 1: Order Tracking Agent
+
+- Look up orders using order IDs.
+- Find customers using email addresses.
+- Perform chained tool calls using previous results.
+- Maintain conversation history and handle errors.
+
+### Week 2: Customer Support Triage Agent
+
+- Process 12 fictional support tickets from `tickets.json`.
+- Classify tickets as `billing`, `shipping`, `bug`, or `other`.
+- Use multiple tools:
+  - `lookup_order_status(order_id)`
+  - `classify_ticket_category(text)`
+  - `check_refund_eligibility(order_id)`
+- Support multiple function calls and multi-round execution.
+- Enforce a five-round safety limit per ticket.
+- Flag tickets for human review when the limit is reached.
+- Log tool executions and generate draft replies.
+
+**Note:** All data is fictional. The agent does not send messages, issue refunds, or modify orders.
 
 ## Technologies
 
@@ -18,119 +32,92 @@ This project demonstrates how an LLM can interact with Python functions to retri
 - Google Gemini API (`google-genai`)
 - python-dotenv
 
-## How It Works
-
-The application uses manual function calling.
-
-1. The user submits a question.
-2. Gemini decides whether a Python function is needed.
-3. Gemini returns a function call with its name and arguments.
-4. Python executes the requested function.
-5. The execution result is sent back to Gemini.
-6. Gemini can request another function using the previous result.
-7. The process continues until Gemini generates a final response.
-
-### Example: Chained Tool Calling
-
-A user asks:
-
-> Find the customer and their order status using sarah@example.com.
-
-The agent performs the following steps:
-
-1. Calls `lookup_customer("sarah@example.com")`.
-2. Retrieves customer Sarah and order ID `A124`.
-3. Calls `lookup_order_status("A124")`.
-4. Retrieves the order status: `Processing`.
-5. Generates a final natural-language response.
-
-This demonstrates how multiple Python functions can work together through an LLM.
-
 ## Project Structure
 
 ```text
 ai-order-tracking-agent/
 ├── tool_call_test.py
+├── support_agent.py
+├── test_safety_cap.py
+├── tickets.json
 ├── requirements.txt
 ├── .env
 ├── .gitignore
 └── README.md
 ```
 
-The `.env` file is local and must never be committed to GitHub.
+## Setup
 
-## Getting Started
-
-### 1. Clone the repository
+**1. Clone the repository**
 
 ```bash
 git clone https://github.com/Fiker-Mesfin/ai-order-tracking-agent.git
 cd ai-order-tracking-agent
 ```
 
-### 2. Create a virtual environment
-
-Windows PowerShell:
+**2. Create and activate a virtual environment**
 
 ```powershell
 python -m venv .venv
-```
-
-### 3. Activate the virtual environment
-
-```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-### 4. Install dependencies
+**3. Install dependencies**
 
 ```powershell
 pip install -r requirements.txt
 ```
 
-### 5. Configure your API key
+**4. Configure your API key**
 
-Create a `.env` file in the project root:
+Create a `.env` file:
 
 ```env
 GEMINI_API_KEY=your_api_key_here
 ```
 
-Get your API key from [Google AI Studio](https://aistudio.google.com/apikey).
+Get your key from [Google AI Studio](https://aistudio.google.com/apikey).
 
-Never share or commit your API key.
+Never commit your `.env` file.
 
-### 6. Run the application
+## Run the Agents
+
+**Week 1:**
 
 ```powershell
 python tool_call_test.py
 ```
 
-Enter a question when prompted.
+**Week 2:**
 
-## Example Questions
-
-```text
-What is the status of order A123?
-
-Who is the customer with email sarah@example.com?
-
-Find the customer and their order status using sarah@example.com.
+```powershell
+python support_agent.py
 ```
+
+## Run Tests
+
+```powershell
+python test_safety_cap.py
+```
+
+The offline tests verify the safety limit and ticket classification using a fake Gemini client. They do not consume API quota.
 
 ## Learning Outcomes
 
-Through this project, I explored:
-
 - LLM function calling and tool schemas.
-- The difference between an LLM requesting a function and Python executing it.
-- Manual tool execution and function responses.
+- Manual Python tool execution.
+- Sequential and multi-round tool calling.
 - Conversation history management.
-- Sequential tool calling and multi-step agent workflows.
-- Grounding LLM responses in actual function results.
+- Safety limits and offline testing.
+- Grounding LLM responses in tool results.
 
 ## Future Improvements
 
 - Integrate a real order management API.
-- Add more tools and customer operations.
-- Explore function calling with other LLM providers.
+- Improve ticket classification.
+- Add more support tools.
+- Introduce a human review interface.
+
+## Repository
+
+[GitHub – AI Order Tracking & Customer Support Triage Agent](https://github.com/Fiker-Mesfin/ai-order-tracking-agent)
