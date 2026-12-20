@@ -81,11 +81,22 @@ def check_refund_eligibility(order_id: str) -> dict[str, Any]:
             "eligible": order["refund_eligible"],
             "reason": order["refund_reason"]}
 
+escalation_count = 0
 
+def escalate_to_human(reason: str) -> dict[str, Any]:
+    """Record that a ticket needs human review."""
+    global escalation_count
+    escalation_count += 1
+
+    return {
+        "escalation_requested": True,
+        "reason": reason
+    }
 TOOL_HANDLERS = {
     "lookup_order_status": lookup_order_status,
     "classify_ticket_category": classify_ticket_category,
     "check_refund_eligibility": check_refund_eligibility,
+    "escalate_to_human": escalate_to_human,
 }
 
 FUNCTION_DECLARATIONS = [
@@ -110,6 +121,20 @@ FUNCTION_DECLARATIONS = [
             "order_id": {"type": "STRING", "description": "Order ID, for example A126"}},
             "required": ["order_id"]},
     },
+    {
+    "name": "escalate_to_human",
+    "description": "Request human review when a ticket is unclear, requires an action the agent cannot perform, or cannot be safely resolved using available tools.",
+    "parameters": {
+        "type": "OBJECT",
+        "properties": {
+            "reason": {
+                "type": "STRING",
+                "description": "Explain why human support is needed."
+            }
+        },
+        "required": ["reason"]
+    },
+    },
 ]
 
 SYSTEM_PROMPT = """
@@ -133,6 +158,10 @@ TOOL RULES:
 8. Do not claim that a human team has been notified, an issue has
    been forwarded, or an action has been taken unless a tool confirms it.
    Only prepare suggested replies; do not imply that actions were completed.
+9. Call escalate_to_human when a ticket cannot be safely resolved,
+   when required information cannot be confirmed, or when the issue
+   needs an action outside your capabilities. Always provide a clear reason.
+   This records a request for human review; it does not notify a real person.
 
 After gathering the information, respond with ONLY a valid JSON object with:
 - "category": one of "billing", "shipping", "bug", "other"
@@ -322,6 +351,7 @@ def main() -> None:
             print("Status: Human review required (safety cap)")
     print("\n" + "=" * 72)
     print(f"Finished {len(tickets)} tickets. Safety-cap stops: {cap_count}.")
+    print(f"Human escalation requests: {escalation_count}")
 
 
 if __name__ == "__main__":
