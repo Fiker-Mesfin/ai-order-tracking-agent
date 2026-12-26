@@ -1,0 +1,9 @@
+COMPANY CUSTOMER SUPPORT ESCALATION POLICY
+
+1. Customer requests involving exceptions to standard refund policies must be escalated to a human support representative.
+2. Payment disputes and chargeback threats must be escalated to a human representative.
+3. Repeated delivery failures should be escalated for further investigation.
+4. Damaged-product cases with insufficient evidence may require human review.
+5. Customers may request assistance from a human support representative.
+6. The AI support agent must not independently approve exceptional refunds or make financial commitments.
+7. The AI agent must explain when a case requires human review.

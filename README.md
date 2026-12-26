@@ -1,6 +1,6 @@
 # AI Order Tracking & Customer Support Triage Agent
 
-A Python-based AI agent project using Google's Gemini API (`google-genai`) and manual function calling. Developed in two stages: an interactive order-tracking agent (Week 1) and a multi-tool customer support triage agent (Week 2).
+A Python-based AI agent project using Google's Gemini API (`google-genai`) and manual function calling. It combines an interactive order-tracking agent, a multi-tool customer support triage agent, and a policy-grounded reply workflow.
 
 ## Features
 
@@ -24,6 +24,14 @@ A Python-based AI agent project using Google's Gemini API (`google-genai`) and m
 - Flag tickets for human review when the limit is reached.
 - Log tool executions and generate draft replies.
 
+### Week 3: Policy-grounded replies (RAG)
+
+- Search five company policy documents in `policy_docs/` for refund, shipping, cancellation, escalation, and general-support rules.
+- Split each document into overlapping word-based chunks and embed those chunks with Gemini.
+- Cache vectors in the local, git-ignored `policy_cache.json`, keyed by a SHA-256 hash of the model, task type, and chunk text. Unchanged chunks reuse their cached vectors.
+- Expose `search_policy_docs(query, top_k=3)` as a tool in the same manual tool-calling loop as the Week 2 order and triage tools. A deterministic guard also retrieves policies before a policy-related final reply if the model skips the tool.
+- Include retrieved source references in policy replies. If no relevant policy evidence is found, the agent says it cannot confirm the rule.
+
 **Note:** All data is fictional. The agent does not send messages, issue refunds, or modify orders.
 
 ## Technologies
@@ -39,10 +47,19 @@ ai-order-tracking-agent/
 ├── tool_call_test.py
 ├── support_agent.py
 ├── test_safety_cap.py
+├── test_policy_agent.py
+├── policy_retriever.py
+├── policy_docs/
+│   ├── cancellation_policy.txt
+│   ├── escalation_policy.txt
+│   ├── general_support_policy.txt
+│   ├── refund_policy.txt
+│   └── shipping_policy.txt
 ├── tickets.json
 ├── requirements.txt
 ├── .env
 ├── .gitignore
+├── policy_cache.json  # generated locally; not committed
 └── README.md
 ```
 
@@ -88,19 +105,22 @@ Never commit your `.env` file.
 python tool_call_test.py
 ```
 
-**Week 2:**
+**Support triage and policy retrieval:**
 
 ```powershell
 python support_agent.py
 ```
 
+The first policy search embeds any new or changed chunks and creates `policy_cache.json`; subsequent runs reuse those embeddings. A Gemini API key is needed to embed new policy chunks and generate replies.
+
 ## Run Tests
 
 ```powershell
 python test_safety_cap.py
+python -m unittest test_policy_agent
 ```
 
-The offline tests verify the safety limit and ticket classification using a fake Gemini client. They do not consume API quota.
+The offline tests verify the safety limit, ticket classification, policy retrieval before replies on three refund tickets, honest handling of an uncovered policy, and embedding-cache reuse. They do not consume API quota.
 
 ## Learning Outcomes
 
@@ -109,7 +129,7 @@ The offline tests verify the safety limit and ticket classification using a fake
 - Sequential and multi-round tool calling.
 - Conversation history management.
 - Safety limits and offline testing.
-- Grounding LLM responses in tool results.
+- Grounding LLM responses in order tools and retrieved policy evidence.
 
 ## Future Improvements
 

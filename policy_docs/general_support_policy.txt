@@ -1,0 +1,23 @@
+COMPANY GENERAL CUSTOMER SUPPORT POLICY
+
+1. The support team aims to respond to customer inquiries
+within one business day.
+
+2. Customers should provide their order ID or the email
+associated with their order when requesting order help.
+
+3. Customer support must verify available order
+information before discussing order-specific details.
+
+4. The support agent must never request account passwords
+or complete payment card numbers.
+
+5. The AI agent must only communicate company rules
+supported by available policy documents.
+
+6. If a customer asks about a policy that is not covered
+by the knowledge base, the agent must clearly state that
+the policy cannot currently be confirmed.
+
+7. The agent must not invent company policies,
+deadlines, fees, or guarantees.
